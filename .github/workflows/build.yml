@@ -23,7 +23,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install PySide6 numpy scipy matplotlib pandas pyyaml python-control
+          pip install PySide6 numpy scipy matplotlib pandas pyyaml && pip install slycot && pip install control
 
       - name: Build executable
         run: |
