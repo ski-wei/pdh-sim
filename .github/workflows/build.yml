@@ -23,7 +23,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install PySide6 numpy scipy matplotlib pandas pyyaml
+          pip install PySide6 numpy scipy matplotlib pandas pyyaml python-control
 
       - name: Build executable
         run: |
@@ -36,10 +36,16 @@ jobs:
             --hidden-import "numpy.core._multiarray_umath" `
             --hidden-import "scipy.special._orthogonal" `
             --hidden-import "matplotlib._path" `
+            --hidden-import "control.matlab" `
+            --hidden-import "control.iosys" `
+            --hidden-import "control.timeresp" `
+            --hidden-import "control.bode" `
+            --hidden-import "control.margin" `
             --collect-all "PySide6" `
             --collect-all "numpy" `
             --collect-all "scipy" `
             --collect-all "matplotlib" `
+            --collect-all "control" `
             main.py
 
       - name: Upload artifact
