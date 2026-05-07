@@ -1,0 +1,24 @@
+# PDH环路默认配置
+# 用于开发/测试的样例输入文件，禁止放入真实用户数据
+
+version: "1.0"
+loop:
+  name: "Default PDH Loop"
+  laser:
+    type: "first_order"
+    modv: 1.0         # MHz/V
+    bandwidth: 1e6   # Hz
+    delay: 0.0       # s
+  detector:
+    dc_gain: 1.0     # 直流增益（归一化，无量纲）
+    cavity_linewidth: 1e5  # F-P腔线宽 (Hz)
+    delay: 100e-9    # 等效延迟 (s)，默认 100 ns
+  controller:
+    type: "pi"
+    gain: 1e4        # 直流增益
+    zero_freq: 1e3   # Hz
+    pole_freq: 1e5   # Hz
+analysis:
+  freq_range: [1e0, 5e6]  # 审阅确认: 1e0 ~ 5e6 Hz
+  num_points: 500
+noise_sources: []
