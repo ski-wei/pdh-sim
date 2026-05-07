@@ -1,0 +1,58 @@
+name: Build Windows Executable
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Install dependencies
+        run: |
+          pip install PySide6 numpy scipy matplotlib pandas pyyaml
+
+      - name: Build executable
+        run: |
+          pyinstaller --onefile --windowed `
+            --name "PDH-sim" `
+            --add-data "data;data" `
+            --hidden-import "PySide6.QtCore" `
+            --hidden-import "PySide6.QtGui" `
+            --hidden-import "PySide6.QtWidgets" `
+            --hidden-import "numpy.core._multiarray_umath" `
+            --hidden-import "scipy.special._orthogonal" `
+            --hidden-import "matplotlib._path" `
+            --collect-all "PySide6" `
+            --collect-all "numpy" `
+            --collect-all "scipy" `
+            --collect-all "matplotlib" `
+            main.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDH-sim-Windows
+          path: dist/PDH-sim.exe
+          retention-days: 30
+
+      - name: Upload to Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v1
+        with:
+          files: dist/PDH-sim.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
